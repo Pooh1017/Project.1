@@ -19,10 +19,15 @@ document.addEventListener("DOMContentLoaded", function () {
                 <p><strong>ประวัติฉีดวัคซีน:</strong> ${post.vaccination_history}</p>
                 <p><strong>ราคา:</strong> ${post.price} บาท</p>
                 ${post.image_url ? `<img src="http://localhost:4000${post.image_url}" style="width: 300px;">` : ""}
+                <button onclick="contactSeller('${post.contact_email}')">ติดต่อผู้โพสต์</button>
             `;
         })
         .catch(error => {
             postDetails.innerHTML = "<p>เกิดข้อผิดพลาดในการโหลดโพสต์</p>";
             console.error("Error:", error);
         });
+        // ฟังก์ชันเพื่อเปิดอีเมลสำหรับติดต่อผู้โพสต์
+function contactSeller(email) {
+    window.location.href = `mailto:${email}`;  // ส่งผู้ใช้ไปที่อีเมลของผู้โพสต์
+}
 });

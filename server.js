@@ -90,9 +90,27 @@ app.get("/getProfile", (req, res) => {
         res.json(results[0]);
     });
 });
+req.session.userEmail = email;
+        res.json({ message: "Login successful" });
 
-
-
+        app.get('/getPostById', (req, res) => {
+            const postId = req.query.id;
+            const userEmail = req.session.userEmail;  // ดึงอีเมลจาก session
+        
+            const query = `SELECT * FROM post WHERE id = ?`;
+            
+            db.query(query, [postId], (err, results) => {
+                if (err) {
+                    return res.status(500).json({ error: "Database error" });
+                }
+                const post = results[0];
+        
+                // เพิ่มอีเมลของผู้ใช้งานในผลลัพธ์ของโพสต์
+                post.contact_email = userEmail;
+        
+                res.json(post);
+            });
+        });
 
 app.listen(3000, () => {
     console.log('🚀 Server running on port 3000');
